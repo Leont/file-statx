@@ -21,6 +21,7 @@ typedef struct statx* File__StatX;
 
 #define STATX_TYPEMODE (STATX_TYPE | STATX_MODE)
 
+typedef struct timespec* Time__Spec;
 typedef int SysRet;
 typedef int FileDescriptor;
 typedef int DirDescriptor;
@@ -29,6 +30,7 @@ MODULE = File::StatX				PACKAGE = File::StatX		PREFIX = statx_
 
 TYPEMAP: <<TYPEMAP
 	File::StatX T_OPAQUEOBJ
+	Time::Spec T_OPAQUEOBJ
 	FileDescriptor  T_FILE_DESCRIPTOR
 	DirDescriptor T_DIR_DESCRIPTOR
 TYPEMAP
@@ -111,12 +113,15 @@ my %time_methods = (
 );
 for my $key (sort keys %time_methods) {
 	print $fh <<"END";
-SV* $key(File::StatX self)
+Time::Spec $key(File::StatX self)
 CODE:
-	if (self->stx_mask & STATX_$time_methods{$key})
-		RETVAL = newSVnv(self->stx_$key.tv_sec + (self->stx_$key.tv_nsec / 1000000000.0));
+	if (self->stx_mask & STATX_$time_methods{$key}) {
+		RETVAL = safecalloc(1, sizeof(struct timespec));
+		RETVAL->tv_sec = self->stx_$key.tv_sec;
+		RETVAL->tv_nsec = self->stx_$key.tv_nsec;
+	}
 	else
-		RETVAL = &PL_sv_undef;
+		XSRETURN_UNDEF;
 OUTPUT:
 	RETVAL
 

@@ -18,6 +18,7 @@ our %EXPORT_TAGS = (
 );
 
 use Carp 'croak';
+use Time::Spec;
 
 sub statx {
 	my ($path, $flags, $mask) = @_;
