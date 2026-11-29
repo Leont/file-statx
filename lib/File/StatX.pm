@@ -54,7 +54,7 @@ sub statxat {
 
 =head1 DESCRIPTION
 
-This module exposes C<statx> to Perl. This allows XXX
+This module exposes C<statx> to Perl. This allows one to retrieve detailed information about a file or directory.
 
 =head1 FUNCTIONS
 
