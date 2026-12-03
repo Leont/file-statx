@@ -1,6 +1,7 @@
 Revision history for File-StatX
 
 {{$NEXT}}
+          - Increment Time::Spec dependency to latest
 
 0.006     2026-11-29 21:30:40+01:00 Europe/Brussels
           - Return Time::Spec objects for time values
